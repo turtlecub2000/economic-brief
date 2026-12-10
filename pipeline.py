@@ -1,8 +1,9 @@
-"""Economic news pipeline: fetch feeds -> pick top stories -> bilingual AI summaries.
+"""Economic news pipeline: fetch feeds -> group headlines about the same event ->
+rank by how many sources cover it. No AI and no API key needed.
 
 Usage:
-  python pipeline.py --dry-run     # fetch feeds only, no AI, writes candidates.json
-  python pipeline.py               # full run, needs ANTHROPIC_API_KEY, writes stories.json
+  python pipeline.py --dry-run     # fetch feeds only, writes candidates.json
+  python pipeline.py               # writes stories.json for the site
 """
 import argparse, json, re, sys, time, html
 from datetime import datetime, timezone, timedelta
@@ -14,8 +15,8 @@ SOURCES = [
     # (name, language, feed url)
     ("BBC Business", "en", "https://feeds.bbci.co.uk/news/business/rss.xml"),
     ("MarketWatch", "en", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
-    ("New York Times Economy", "en", "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml"),
-    ("New York Times Business", "en", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"),
+    ("New York Times", "en", "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml"),
+    ("New York Times", "en", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"),
     ("The Economist", "en", "https://www.economist.com/finance-and-economics/rss.xml"),
     ("Financial Times", "en", "https://www.ft.com/world?format=rss"),
     ("DW Business", "en", "https://rss.dw.com/rdf/rss-en-bus"),
@@ -31,7 +32,6 @@ SOURCES = [
 MAX_AGE_HOURS = 36
 MAX_PER_SOURCE = 30
 TOP_N = 15
-MODEL = "claude-opus-5-5"
 
 UA = "Mozilla/5.0 (personal news reader)"
 
@@ -44,7 +44,7 @@ def clean(text, limit=300):
 
 def fetch_all():
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
-    items, report = [], []
+    items, report, seen_links = [], [], set()
     for name, lang, url in SOURCES:
         feed = feedparser.parse(url, agent=UA)
         kept = 0
@@ -55,8 +55,9 @@ def fetch_all():
                 continue
             title = clean(e.get("title"), 200)
             link = e.get("link")
-            if not title or not link:
+            if not title or not link or link in seen_links:
                 continue
+            seen_links.add(link)
             items.append({
                 "id": len(items), "source": name, "lang": lang, "title": title,
                 "summary": clean(e.get("summary")), "link": link,
@@ -69,69 +70,71 @@ def fetch_all():
     return items, report
 
 
-PROMPT = """You are the editor of a personal economic news digest for a reader in Vietnam.
-Below are recent headlines from trusted English and Vietnamese sources, one per line as
-[id] (source, language) title :: snippet
-
-Task:
-1. Group headlines that cover the same event (across languages too).
-2. Keep only economic, financial, business, trade and market news. Drop lifestyle, sport,
-   advertorials, sponsored posts and minor company PR.
-3. Pick the {n} most important events in the world economy right now. Rank by global and
-   Vietnamese significance, using how many sources cover an event as a strong signal.
-   Include a few Vietnam-specific stories if they are significant.
-4. For each event write a neutral factual summary of 2 to 3 sentences, once in English and
-   once in Vietnamese, based only on the headlines and snippets given. Do not invent figures.
-5. List the ids of every headline you grouped into each event.
-
-Headlines:
-{headlines}
-"""
+EN_STOP = set("""a an the and or of to in on for with at by from as is are was were be been has have had
+it its this that these those after before over under into amid about than more most new says say said
+will would could can may might not no up down out off his her their our your you we they he she
+how what why who when where which while just still also amid us u s""".split())
+VI_STOP = set("""và của là có cho với các những được trong khi đã sẽ này đó một không để tại từ theo về
+người như thì lại ra vào trên dưới năm ngày hơn nhiều bị do nên vẫn đang""".split())
 
 
-def summarize(items):
-    import anthropic
-    from typing import Literal
-    from pydantic import BaseModel
+def tokens(item):
+    text = re.sub(r"[^\w\s]", " ", item["title"].lower())
+    words = text.split()
+    if item["lang"] == "en":
+        out = set()
+        for w in words:
+            if w in EN_STOP or len(w) < 3:
+                continue
+            out.add(w[:-1] if w.endswith("s") and len(w) > 4 else w)
+        return out
+    # Vietnamese: compare pairs of syllables, since most words have two syllables
+    words = [w for w in words if w not in VI_STOP]
+    return {a + " " + b for a, b in zip(words, words[1:])}
 
-    class Story(BaseModel):
-        rank: int
-        category: Literal["Macro", "Markets", "Trade", "Energy", "Banking", "Companies", "Tech", "Vietnam"]
-        title_en: str
-        title_vi: str
-        summary_en: str
-        summary_vi: str
-        source_ids: list[int]
 
-    class Digest(BaseModel):
-        stories: list[Story]
+def similar(a, b):
+    if not a or not b:
+        return False
+    shared = len(a & b)
+    return shared >= 2 and shared / min(len(a), len(b)) >= 0.5
 
-    lines = "\n".join(
-        f"[{i['id']}] ({i['source']}, {i['lang']}) {i['title']} :: {i['summary'][:200]}" for i in items
-    )
-    client = anthropic.Anthropic()
-    resp = client.messages.parse(
-        model=MODEL,
-        max_tokens=16000,
-        output_config={"effort": "low"},
-        messages=[{"role": "user", "content": PROMPT.format(n=TOP_N, headlines=lines)}],
-        output_format=Digest,
-    )
-    if resp.stop_reason == "refusal":
-        sys.exit("Model declined the request; try again later.")
-    by_id = {i["id"]: i for i in items}
-    out = []
-    for s in sorted(resp.parsed_output.stories, key=lambda s: s.rank):
-        d = s.model_dump()
-        d["sources"] = [
-            {"name": by_id[x]["source"], "link": by_id[x]["link"], "lang": by_id[x]["lang"]}
-            for x in s.source_ids if x in by_id
-        ]
-        del d["source_ids"]
-        out.append(d)
-    u = resp.usage
-    print(f"Tokens: {u.input_tokens} in, {u.output_tokens} out")
-    return out
+
+def rank(items, lang):
+    """Group headlines about the same event and rank groups by how many sources cover them."""
+    pool = [i for i in items if i["lang"] == lang]
+    for i in pool:
+        i["_tok"] = tokens(i)
+    groups = []
+    for i in sorted(pool, key=lambda x: x["published"] or "", reverse=True):
+        for g in groups:
+            if any(similar(i["_tok"], j["_tok"]) for j in g):
+                g.append(i)
+                break
+        else:
+            groups.append([i])
+
+    def score(g):
+        newest = max((x["published"] or "") for x in g)
+        return (len({x["source"] for x in g}), len(g), newest)
+
+    stories = []
+    for rank_no, g in enumerate(sorted(groups, key=score, reverse=True)[:TOP_N], 1):
+        lead = next((x for x in g if x["summary"]), g[0])
+        seen, sources = set(), []
+        for x in g:
+            if x["source"] not in seen:
+                seen.add(x["source"])
+                sources.append({"name": x["source"], "link": x["link"]})
+        stories.append({
+            "rank": rank_no,
+            "title": lead["title"],
+            "summary": lead["summary"],
+            "published": max((x["published"] or "") for x in g) or None,
+            "source_count": len(seen),
+            "sources": sources,
+        })
+    return stories
 
 
 def main():
@@ -148,10 +151,9 @@ def main():
     if a.dry_run:
         (out / "candidates.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
         return
-    stories = summarize(items)
-    (out / "stories.json").write_text(json.dumps(
-        {"updated": stamp, "stories": stories}, ensure_ascii=False, indent=1))
-    print(f"Wrote {len(stories)} stories")
+    result = {"updated": stamp, "en": rank(items, "en"), "vi": rank(items, "vi")}
+    (out / "stories.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    print(f"Wrote {len(result['en'])} English and {len(result['vi'])} Vietnamese stories")
 
 
 if __name__ == "__main__":

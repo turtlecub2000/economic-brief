@@ -21,10 +21,6 @@
   .lang button { border:0; background:transparent; color:var(--fg); padding:6px 14px;
                  font:inherit; font-size:14px; cursor:pointer; }
   .lang button[aria-pressed="true"] { background:var(--accent); color:#fff; }
-  .filters { max-width:760px; margin:0 auto; padding:8px 20px 0; display:flex; gap:8px; flex-wrap:wrap; }
-  .filters button { border:1px solid var(--line); background:var(--card); color:var(--fg);
-                    border-radius:999px; padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; }
-  .filters button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
   main { max-width:760px; margin:0 auto; padding:12px 20px 48px; }
   article { background:var(--card); border:1px solid var(--line); border-radius:12px;
             padding:18px 20px; margin:12px 0; }
@@ -34,7 +30,7 @@
   h2 { font-size:19px; line-height:1.35; margin:6px 0 8px; }
   p { margin:0 0 10px; }
   .sources { font-size:13px; color:var(--muted); }
-  .sources a { color:var(--accent); text-decoration:none; margin-right:10px; white-space:nowrap; }
+  .sources a { color:var(--accent); text-decoration:none; margin-right:10px; white-space:nowrap; display:inline-block; }
   .sources a:hover { text-decoration:underline; }
   .actions { display:flex; gap:8px; align-items:center; }
   .refresh { border:1px solid var(--accent); background:transparent; color:var(--accent);
@@ -67,30 +63,27 @@
   <button class="refresh" type="submit">Save</button>
 </form>
 <div class="status" id="status"></div>
-<div class="filters" id="filters"></div>
 <main id="list"><div class="empty">Loading…</div></main>
 
 <script src="config.js"></script>
 <script>
 const T = {
-  en: { title:"Economic Brief", updated:"Updated", all:"All", sources:"Read more:",
+  en: { title:"Economic Brief", updated:"Updated", sources:"Read at:",
+        coverage: n => n > 1 ? `${n} sources` : "1 source",
         empty:"No stories yet. Press Refresh to fetch the first batch.", locale:"en-GB",
         refresh:"↻ Refresh", needToken:"Paste your GitHub token once to enable the Refresh button.",
         started:"Refreshing… this usually takes 2 to 4 minutes. You can leave this page open.",
         done:"Updated.", badToken:"GitHub rejected the token. Please paste a new one.",
         failed:"Refresh didn't start: ", slow:"Still not updated after 8 minutes. Check the Actions tab on GitHub." },
-  vi: { title:"Bản tin Kinh tế", updated:"Cập nhật", all:"Tất cả", sources:"Đọc thêm:",
+  vi: { title:"Bản tin Kinh tế", updated:"Cập nhật", sources:"Đọc tại:",
+        coverage: n => `${n} nguồn`,
         empty:"Chưa có tin. Bấm Làm mới để lấy tin đầu tiên.", locale:"vi-VN",
         refresh:"↻ Làm mới", needToken:"Dán GitHub token một lần để bật nút Làm mới.",
         started:"Đang làm mới… thường mất 2 đến 4 phút. Bạn có thể để trang mở.",
         done:"Đã cập nhật.", badToken:"GitHub từ chối token. Vui lòng dán token mới.",
         failed:"Không thể bắt đầu làm mới: ", slow:"Sau 8 phút vẫn chưa cập nhật. Hãy kiểm tra mục Actions trên GitHub." },
 };
-const CAT_VI = { Macro:"Vĩ mô", Markets:"Thị trường", Trade:"Thương mại", Energy:"Năng lượng",
-  Banking:"Ngân hàng", Companies:"Doanh nghiệp", Tech:"Công nghệ", Vietnam:"Việt Nam" };
-const catName = c => lang === "vi" ? (CAT_VI[c] || c) : c;
 let lang = localStorage.getItem("lang") || "vi";
-let cat = "all";
 let data = null;
 
 function el(tag, attrs = {}, text) {
@@ -111,30 +104,25 @@ function render() {
     b.setAttribute("aria-pressed", b.dataset.lang === lang));
   const list = document.getElementById("list");
   list.replaceChildren();
-  if (!data || !data.stories?.length) { list.append(el("div", {class:"empty"}, t.empty)); return; }
+  if (!data || !(data[lang] || []).length) { list.append(el("div", {class:"empty"}, t.empty)); return; }
 
   const when = new Date(data.updated);
   document.getElementById("updated").textContent =
     `${t.updated} ${when.toLocaleString(t.locale, {dateStyle:"medium", timeStyle:"short"})}`;
 
-  const cats = ["all", ...new Set(data.stories.map(s => s.category))];
-  const f = document.getElementById("filters");
-  f.replaceChildren(...cats.map(c => {
-    const b = el("button", {"aria-pressed": c === cat}, c === "all" ? t.all : catName(c));
-    b.onclick = () => { cat = c; render(); };
-    return b;
-  }));
-
-  for (const s of data.stories.filter(s => cat === "all" || s.category === cat)) {
+  for (const s of data[lang] || []) {
     const a = el("article");
     const meta = el("div", {class:"meta"});
-    meta.append(el("span", {class:"rank"}, `#${s.rank}`), el("span", {class:"cat"}, catName(s.category)));
+    meta.append(el("span", {class:"rank"}, `#${s.rank}`),
+                el("span", {class:"cat"}, t.coverage(s.source_count)));
+    if (s.published) meta.append(el("span", {}, new Date(s.published)
+      .toLocaleString(t.locale, {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})));
     const src = el("div", {class:"sources"}, t.sources + " ");
-    for (const x of s.sources) {
-      const link = el("a", {href:x.link, target:"_blank", rel:"noopener"}, x.name);
-      src.append(link);
-    }
-    a.append(meta, el("h2", {}, s[`title_${lang}`]), el("p", {}, s[`summary_${lang}`]), src);
+    for (const x of s.sources)
+      src.append(el("a", {href:x.link, target:"_blank", rel:"noopener"}, x.name));
+    a.append(meta, el("h2", {}, s.title));
+    if (s.summary) a.append(el("p", {}, s.summary));
+    a.append(src);
     list.append(a);
   }
 }

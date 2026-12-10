@@ -16,8 +16,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python pipeline.py --out site/data
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
       - name: Save latest stories
         run: |
           git config user.name "news-bot"
