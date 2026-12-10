@@ -1,0 +1,449 @@
+{
+ "updated": "2026-12-10T04:08+00:00",
+ "en": [
+  {
+   "rank": 1,
+   "title": "Fed Raises Rates as Officials Signal More Increases Ahead",
+   "summary": "The Federal Reserve on Wednesday made clear that it had more work to do to tame elevated inflation, despite President Trump’s calls for rate cuts.",
+   "published": "2026-12-10T00:44:30+00:00",
+   "source_count": 3,
+   "sources": [
+    {
+     "name": "New York Times",
+     "link": "https://www.nytimes.com/2026/12/09/business/economy/heres-the-latest.html"
+    },
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/2f40b525-18aa-4d88-ac1d-256db114e4f2?syn-25a6b1a6=1"
+    },
+    {
+     "name": "BBC Business",
+     "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "title": "Federal Reserve decision as it happened: Central bank lifts interest rates, Policymakers defy Trump with hawkish projections",
+   "summary": "Fed increases borrowing costs for second time in 2026 despite president’s demands for deep cuts",
+   "published": "2026-12-09T22:06:52+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/9e89dbbc-e6db-44ba-81f9-fdd5bbde9e6a?syn-25a6b1a6=1"
+    },
+    {
+     "name": "BBC Business",
+     "link": "https://www.bbc.co.uk/news/videos/c64gn41vw8k9o?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "title": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
+   "summary": "Megaspeed's boss said a man claiming to act on the company's behalf was 'never authorised' to do so.",
+   "published": "2026-12-09T17:45:48+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "BBC Business",
+     "link": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "New York Times",
+     "link": "https://www.nytimes.com/2026/12/08/us/politics/megaspeed-nvidia-ai-chips-servers-china.html"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "title": "How could you get a £10 Christmas bonus?",
+   "summary": "Nearly 19 million people will receive a small amount of free money from the government in the run-up to Christmas",
+   "published": "2026-12-09T14:56:28+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "BBC Business",
+     "link": "https://www.bbc.co.uk/news/videos/ck9d7327qj26o?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "title": "US stocks set to fall as forecasts show more rate rises to come",
+   "summary": "Futures point to Nasdaq 100 and S&P 500 opening lower following hawkish interest rate projections",
+   "published": "2026-12-10T04:02:55+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/aa6cae06-63a0-41bf-80c7-0b677ab731a3?syn-25a6b1a6=1"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
+   "summary": "Huang's conduct has led to several investigations into Nvidia's operations.",
+   "published": "2026-12-10T03:59:52+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "BBC Business",
+     "link": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "title": "Vietnam overtakes Thailand as Southeast Asia’s largest electric vehicle market",
+   "summary": "Vietnam has overtaken Thailand as Southeast Asia’s largest electric vehicle (EV) market, with nearly 185,000 new electric cars sold in 2025, almost 20 times the figure three years earlier.",
+   "published": "2026-12-10T03:42:33+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "VnExpress International",
+     "link": "https://e.vnexpress.net/news/business/economy/vietnam-overtakes-thailand-as-southeast-asia-s-largest-electric-vehicle-market-5154478.html"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "title": "House Votes to Ban Sales of Chinese Cars in the U.S.",
+   "summary": "Critics warn that the protectionist legislation, which now moves to the Senate, could hinder American automakers’ ability to compete internationally.",
+   "published": "2026-12-10T02:38:18+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "New York Times",
+     "link": "https://www.nytimes.com/2026/12/09/business/congress-china-car-ban.html"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "title": "Japan grapples with ‘omni-flation’ after decades of cheap living",
+   "summary": "The deflationary era is over and costs are rising everywhere",
+   "published": "2026-12-10T02:28:17+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/e34be083-8e1f-4c0f-8140-684395cbef8f?syn-25a6b1a6=1"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
+   "summary": "“This is a luxury problem, I know, but I don’t want to blow this opportunity.”",
+   "published": "2026-12-10T02:00:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "MarketWatch",
+     "link": "https://www.marketwatch.com/story/im-55-inherited-an-850-000-ira-and-owe-300-000-on-my-house-at-5-5-should-i-pay-off-my-mortgage-d7673123?mod=mw_rss_topstories"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "title": "I’m 68, retired and live on $98,000 a year. Would a $400,000 lump-sum settlement kill me in taxes?",
+   "summary": "“I haven’t converted my traditional IRA to a Roth IRA, even though I had savings that could have helped pay the tax.”",
+   "published": "2026-12-10T01:45:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "MarketWatch",
+     "link": "https://www.marketwatch.com/story/im-68-retired-and-live-on-98-000-a-year-would-a-400-000-lump-sum-settlement-kill-me-in-taxes-8bda4876?mod=mw_rss_topstories"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "title": "Nscale halts construction of $45bn Anthropic data centre",
+   "summary": "Pause comes as UK start-up races to secure financing for flagship project",
+   "published": "2026-12-10T01:44:48+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/83cf47c2-070a-4644-baa2-d6329f1f7ec3?syn-25a6b1a6=1"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "title": "India’s gender wars will soon have economic consequences",
+   "summary": "As marriage falters, the country’s demographic dividend is at risk",
+   "published": "2026-12-10T01:30:01+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/768dab7a-85b6-4e42-b659-bc36bd4523e9?syn-25a6b1a6=1"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "title": "US government shutdown looms as Senate holds out for sweeping funding deal",
+   "summary": "House of Representatives has passed a narrow bill to keep the government funded until March",
+   "published": "2026-12-10T01:12:44+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Financial Times",
+     "link": "https://www.ft.com/content/f16b0234-29bb-4843-ba09-9f56c5de5822?syn-25a6b1a6=1"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "title": "Nvidia warns of stock volatility and investor lawsuits as it finally files its 10-Q",
+   "summary": "Nvidia was able to get the much-anticipated filing out by its extended deadline.",
+   "published": "2026-12-10T01:05:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "MarketWatch",
+     "link": "https://www.marketwatch.com/story/nvidia-warns-of-stock-volatility-and-investor-lawsuits-as-it-finally-files-its-10-q-470f8667?mod=mw_rss_topstories"
+    }
+   ]
+  }
+ ],
+ "vi": [
+  {
+   "rank": 1,
+   "title": "Fed tăng lãi suất, giá vàng chao đảo: Triển vọng 2027 ra sao?",
+   "summary": "Giá vàng thế giới có lúc vượt 3.830 USD/ounce sau quyết định tăng lãi suất của Fed, bất chấp tín hiệu tiếp tục thắt chặt tiền tệ trong năm 2027. Tuy nhiên, triển vọng dài hạn của kim loại quý vẫn được hỗ trợ nếu Fed chuyển sang nới lỏng chính sách.",
+   "published": "2026-12-10T03:49:19+00:00",
+   "source_count": 3,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/fed-tang-lai-suat-gia-vang-chao-dao-trien-vong-2027-ra-sao-2583683.html"
+    },
+    {
+     "name": "VnExpress Kinh doanh",
+     "link": "https://vnexpress.net/fed-tang-lai-suat-5154410.html"
+    },
+    {
+     "name": "Tuổi Trẻ Kinh doanh",
+     "link": "https://tuoitre.vn/fed-tang-lai-suat-vang-the-gioi-bat-len-3825-usd-sjc-ban-1365-trieu--luong-100261210064659054.htm"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "title": "Giá vàng hôm nay 10/12: Vàng thế giới tăng mạnh",
+   "summary": "Giá vàng thế giới tăng mạnh, hướng tới mốc 3.800 USD/ounce khi giới đầu tư đánh giá triển vọng chính sách tiền tệ của Fed năm 2027. Trong nước, vàng SJC vẫn chịu áp lực sau nhiều tháng giảm giá và mặt bằng lãi suất ngân hàng cao.",
+   "published": "2026-12-10T03:23:07+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/gia-vang-hom-nay-10-12-vang-the-gioi-tang-manh-2583624.html"
+    },
+    {
+     "name": "Thanh Niên Kinh tế",
+     "link": "https://thanhnien.vn/gia-vang-hom-nay-10122026-dung-yen-tren-136-trieu-dong-mot-luong-185261210080238842.htm"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "title": "Nvidia giảm lương của CEO Jensen Huang từ 1,5 triệu USD xuống 1 USD sau bê bối đời tư",
+   "summary": "Ngày thứ Tư (9/12), công ty chế tạo chip Nvidia cho biết lương cơ bản của CEO Jensen Huang sẽ chỉ còn 1 USD/năm đến hết năm tài khóa 2028, trong bối cảnh công ty đối mặt nhiều cuộc điều tra liên quan đến bê bối đời tư của ông…",
+   "published": "2026-12-10T02:21:04+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "VnEconomy Thế giới",
+     "link": "https://vneconomy.vn/nvidia-giam-luong-cua-ceo-jensen-huang-tu-15-trieu-usd-xuong-1-usd-sau-be-boi-doi-tu.htm"
+    },
+    {
+     "name": "VnExpress Kinh doanh",
+     "link": "https://vnexpress.net/nvidia-giam-luong-jensen-huang-con-1-usd-sau-be-boi-tinh-ai-5154450.html"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "title": "Cầu Trần Hưng Đạo: Hợp long nhịp vòm đầu tiên, tăng tốc về đích",
+   "summary": "Công trường cầu Trần Hưng Đạo vừa hoàn thành việc lắp đặt đốt vòm thép cuối cùng AR5-HL của nhịp đầu tiên trong tổng số 6 nhịp cầu chính. Dấu mốc quan trọng này cho thấy tiến độ thi công đang được duy trì theo kế hoạch, đồng thời khẳng định năng lực tổ chức, kiểm soát kỹ thuật đối với một công trình",
+   "published": "2026-12-10T02:00:00+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "CafeF Vĩ mô",
+     "link": "https://cafef.vn/cau-tran-hung-dao-hop-long-nhip-vom-dau-tien-tang-toc-ve-dich-188261210082648984.chn"
+    },
+    {
+     "name": "Thanh Niên Kinh tế",
+     "link": "https://thanhnien.vn/cau-tran-hung-dao-hop-long-vom-thep-nhip-chinh-185261209113944371.htm"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "title": "Cục Thuế thông tin việc 52 công dân Singapore bị tạm hoãn xuất cảnh",
+   "summary": "Cục Thuế cho biết có 52 trường hợp công dân Singapore thuộc diện tạm hoãn xuất cảnh do liên quan đến nghĩa vụ thuế tại Việt Nam.",
+   "published": "2026-12-10T01:30:00+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "CafeF Vĩ mô",
+     "link": "https://cafef.vn/cuc-thue-thong-tin-viec-52-cong-dan-singapore-bi-tam-hoan-xuat-canh-188261210071659193.chn"
+    },
+    {
+     "name": "Tuổi Trẻ Kinh doanh",
+     "link": "https://tuoitre.vn/cuc-thue-thong-tin-ve-viec-52-cong-dan-singapore-bi-tam-hoan-xuat-canh-10026121000060821.htm"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "title": "Bị mạo danh lập DN: Đề xuất gỡ tạm hoãn xuất cảnh khi công an tiếp nhận đơn",
+   "summary": "Cục Thuế đề xuất gỡ biện pháp tạm hoãn xuất cảnh đối với người bị mạo danh thông tin để thành lập doanh nghiệp ngay khi nhận được thông tin từ công an xác nhận đã tiếp nhận đơn trình báo, không phải chờ kết luận xác minh cuối cùng.",
+   "published": "2026-12-09T15:44:04+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/bi-mao-danh-lap-dn-trinh-bao-cong-an-se-go-tam-hoan-xuat-canh-2583645.html"
+    },
+    {
+     "name": "Tuổi Trẻ Kinh doanh",
+     "link": "https://tuoitre.vn/cuc-thue-de-xuat-go-tam-hoan-xuat-canh-do-bi-mao-danh-khong-cho-xac-minh-100261209222325136.htm"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "title": "Thủ tướng: Việt Nam hoàn tất đàm phán thuế đối ứng với Hoa Kỳ",
+   "summary": "Thủ tướng Lê Minh Hưng cho biết, Việt Nam đã hoàn tất đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng với Hoa Kỳ; hai bên chuẩn bị sớm công bố kết quả.",
+   "published": "2026-12-09T10:26:46+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/thu-tuong-viet-nam-hoan-tat-dam-phan-hiep-dinh-thuong-mai-doi-ung-voi-hoa-ky-2583567.html"
+    },
+    {
+     "name": "VnExpress Kinh doanh",
+     "link": "https://vnexpress.net/viet-nam-my-hoan-tat-dam-phan-thuong-mai-doi-ung-5154169.html"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "title": "Techcombank mở rộng Merchant Hub, kết nối hộ kinh doanh với hệ sinh thái toàn diện",
+   "summary": "Trong hai ngày 2 và 3.12, Techcombank đồng loạt khai trương các Merchant Hub - không gian trải nghiệm chuyên biệt dành cho hộ kinh doanh (HKD) - tại Đà Nẵng, Cần Thơ, Bắc Giang, Nghệ An và Huế. Đợt mở rộng này nối tiếp những kết quả tích cực của hai Merchant Hub đầu tiên tại Hải Phòng và Bình Dương,",
+   "published": "2026-12-09T07:24:00+00:00",
+   "source_count": 2,
+   "sources": [
+    {
+     "name": "Thanh Niên Kinh tế",
+     "link": "https://thanhnien.vn/techcombank-mo-rong-merchant-hub-ket-noi-ho-kinh-doanh-voi-he-sinh-thai-toan-dien-185261209143459413.htm"
+    },
+    {
+     "name": "Tuổi Trẻ Kinh doanh",
+     "link": "https://tuoitre.vn/techcombank-mo-rong-merchant-hub-tai-5-dia-phuong-ket-noi-ho-kinh-doanh-voi-he-sinh-thai-tang-truong-toan-dien-100261209162104728.htm"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "title": "Ngăn ngừa tiêu cực trong bố trí hoán đổi vị trí đất cây xanh",
+   "summary": "Trong văn bản gửi đến Bí thư Thành ủy TP.HCM, Chủ tịch UBND TP.HCM, Viện Kinh tế Tài nguyên và Môi trường kiến nghị chỉ đạo thực hiện điều chỉnh quy hoạch phân khu tỷ lệ 1/2.000 tại 168 phường, xã đúng tinh thần quy hoạch tổng thể 100 năm và ngăn ngừa tiêu cực trong bố trí hoán đổi vị trí đất cây xa",
+   "published": "2026-12-10T04:03:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Thanh Niên Kinh tế",
+     "link": "https://thanhnien.vn/ngan-ngua-tieu-cuc-trong-bo-tri-hoan-doi-vi-tri-dat-cay-xanh-185261210101732162.htm"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "title": "Siêu El Nino đang trở thành sự kiện mạnh nhất lịch sử như thế nào?",
+   "summary": "Siêu El Nino hiện rất mạnh và tiếp tục gia tăng cường độ, được cho sẽ trở thành sự kiện mạnh nhất lịch sử (từng ghi nhận từ năm 1950). Vậy, so với quá khứ, siêu El Nino lần này diễn biến thế nào?",
+   "published": "2026-12-10T04:01:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Thanh Niên Kinh tế",
+     "link": "https://thanhnien.vn/sieu-el-nino-dang-tro-thanh-su-kien-manh-nhat-lich-su-nhu-the-nao-185261210100856105.htm"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "title": "ROX Group chia sẻ kinh nghiệm tiếp cận thị trường Tajikistan",
+   "summary": "Tham gia cuộc tọa đàm nhằm thúc đẩy hợp tác kinh tế, thương mại và đầu tư giữa Việt Nam và Tajikistan, đại diện ROX Group đã chia sẻ kinh nghiệm thực tiễn trong quá trình tìm hiểu, đầu tư tại Trung Á.",
+   "published": "2026-12-10T03:30:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/rox-group-chia-se-kinh-nghiem-tiep-can-thi-truong-tajikistan-2583695.html"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "title": "Agribank đồng hành cùng nền kinh tế, lan toả giá trị bền vững",
+   "summary": "Ngân hàng Nông nghiệp và Phát triển nông thôn Việt Nam (Agribank) đẩy mạnh chuyển đổi số, phát triển xanh, gắn tăng trưởng kinh doanh với trách nhiệm xã hội, góp phần thúc đẩy phát triển kinh tế đất nước.",
+   "published": "2026-12-10T03:25:07+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/agribank-dong-hanh-cung-nen-kinh-te-lan-toa-gia-tri-ben-vung-2583697.html"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "title": "ROX Group ký hai MoU, thúc đẩy hợp tác đa lĩnh vực tại Tajikistan",
+   "summary": "ROX Group ký các biên bản ghi nhớ hợp tác với các cơ quan nhà nước của Cộng hòa Tajikistan, thiết lập khuôn khổ nghiên cứu cơ hội hợp tác trong các lĩnh vực bất động sản, năng lượng, công nghệ và tài chính.",
+   "published": "2026-12-10T03:23:48+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "VietNamNet Kinh doanh",
+     "link": "https://vietnamnet.vn/rox-group-ky-hai-mou-thuc-day-hop-tac-da-linh-vuc-tai-tajikistan-2583692.html"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "title": "Người dân để 1,17 triệu tỉ trong tài khoản thanh toán, gửi tiết kiệm 11,6 triệu tỉ",
+   "summary": "Đến cuối quý 3/2026, người dân để hơn 1,17 triệu tỉ đồng trong tài khoản thanh toán, ít hơn quý trước hơn 44.000 tỉ đồng, dù tiền gửi của dân cư tại ngân hàng tăng 12,35% so với cuối năm 2025.",
+   "published": "2026-12-10T03:14:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "Thanh Niên Kinh tế",
+     "link": "https://thanhnien.vn/nguoi-dan-de-117-trieu-ti-trong-tai-khoan-thanh-toan-gui-tiet-kiem-116-trieu-ti-185261210091614677.htm"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "title": "'Mỹ phẩm Ba Lan có lợi thế cạnh tranh riêng tại Việt Nam'",
+   "summary": "Quan hệ đối tác quốc tế và mạng lưới kết nối cộng đồng y khoa là nền tảng giúp các thương hiệu mỹ phẩm Ba Lan xây dựng lợi thế cạnh tranh dài hạn tại Việt Nam, theo bà Văn Thị Ngọc Hải, nhà sáng lập EUPC Group.",
+   "published": "2026-12-10T03:00:00+00:00",
+   "source_count": 1,
+   "sources": [
+    {
+     "name": "VnExpress Kinh doanh",
+     "link": "https://vnexpress.net/my-pham-ba-lan-co-loi-the-canh-tranh-rieng-tai-viet-nam-5154494.html"
+    }
+   ]
+  }
+ ]
+}
