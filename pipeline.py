@@ -137,6 +137,32 @@ def rank(items, lang):
     return stories
 
 
+EN_GENERIC = set("""year years week month day today first last report reports big top could amid trump
+global market markets price prices people make take time back news live best worst plan rise signal""".split())
+
+
+def trending(items, lang, n=12):
+    """Most repeated terms across headlines from different outlets."""
+    from collections import defaultdict
+    by_term = defaultdict(set)
+    for i in items:
+        if i["lang"] != lang:
+            continue
+        for t in tokens(i):
+            if lang == "en" and (t in EN_GENERIC or t.isdigit()):
+                continue
+            by_term[t].add(i["source"])
+    ranked = sorted(by_term.items(), key=lambda kv: len(kv[1]), reverse=True)
+    return [{"term": t, "sources": len(s)} for t, s in ranked if len(s) >= 2][:n]
+
+
+def latest(items, lang, n=40):
+    pool = [i for i in items if i["lang"] == lang and i["published"]]
+    pool.sort(key=lambda i: i["published"], reverse=True)
+    return [{"title": i["title"], "source": i["source"], "link": i["link"],
+             "published": i["published"]} for i in pool[:n]]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -152,6 +178,11 @@ def main():
         (out / "candidates.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
         return
     result = {"updated": stamp, "en": rank(items, "en"), "vi": rank(items, "vi")}
+    result["latest"] = {"en": latest(items, "en"), "vi": latest(items, "vi")}
+    result["trending"] = {"en": trending(items, "en"), "vi": trending(items, "vi")}
+    result["source_count"] = {"en": len({i["source"] for i in items if i["lang"] == "en"}),
+                              "vi": len({i["source"] for i in items if i["lang"] == "vi"}),
+                              "headlines": len(items)}
     (out / "stories.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
     print(f"Wrote {len(result['en'])} English and {len(result['vi'])} Vietnamese stories")
 
