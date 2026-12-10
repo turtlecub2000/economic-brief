@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Economic Brief</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e2dc; --accent:#0b5c4a; --card:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --fg:#ecebe6; --muted:#9a9890; --line:#2b2a27; --accent:#5fc3a6; --card:#1c1c1a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  header { max-width:760px; margin:0 auto; padding:28px 20px 8px; display:flex;
+           align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:28px; letter-spacing:-0.02em; }
+  .updated { color:var(--muted); font-size:14px; margin-top:4px; }
+  .lang { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .lang button { border:0; background:transparent; color:var(--fg); padding:6px 14px;
+                 font:inherit; font-size:14px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  .filters { max-width:760px; margin:0 auto; padding:8px 20px 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .filters button { border:1px solid var(--line); background:var(--card); color:var(--fg);
+                    border-radius:999px; padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .filters button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  main { max-width:760px; margin:0 auto; padding:12px 20px 48px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:18px 20px; margin:12px 0; }
+  .meta { display:flex; gap:10px; align-items:center; font-size:13px; color:var(--muted); }
+  .rank { font-weight:700; color:var(--accent); }
+  .cat { text-transform:uppercase; letter-spacing:.06em; font-size:11px; font-weight:600; }
+  h2 { font-size:19px; line-height:1.35; margin:6px 0 8px; }
+  p { margin:0 0 10px; }
+  .sources { font-size:13px; color:var(--muted); }
+  .sources a { color:var(--accent); text-decoration:none; margin-right:10px; white-space:nowrap; }
+  .sources a:hover { text-decoration:underline; }
+  .actions { display:flex; gap:8px; align-items:center; }
+  .refresh { border:1px solid var(--accent); background:transparent; color:var(--accent);
+             border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; cursor:pointer; }
+  .refresh:disabled { opacity:.5; cursor:default; }
+  .status { max-width:760px; margin:0 auto; padding:0 20px; font-size:14px; color:var(--muted); }
+  .status:empty { display:none; }
+  .tokenbox { max-width:760px; margin:8px auto 0; padding:0 20px; display:none; gap:8px; flex-wrap:wrap; }
+  .tokenbox.show { display:flex; }
+  .tokenbox input { flex:1; min-width:200px; padding:6px 10px; border:1px solid var(--line);
+                    border-radius:8px; background:var(--card); color:var(--fg); font:inherit; font-size:14px; }
+  .empty { color:var(--muted); padding:40px 0; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Economic Brief</h1>
+    <div class="updated" id="updated"></div>
+  </div>
+  <div class="actions">
+    <button class="refresh" id="refresh">↻ Refresh</button>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="vi">VI</button>
+    </div>
+  </div>
+</header>
+<form class="tokenbox" id="tokenbox">
+  <input id="token" type="password" autocomplete="off" placeholder="GitHub token (saved only in this browser)">
+  <button class="refresh" type="submit">Save</button>
+</form>
+<div class="status" id="status"></div>
+<div class="filters" id="filters"></div>
+<main id="list"><div class="empty">Loading…</div></main>
+
+<script src="config.js"></script>
+<script>
+const T = {
+  en: { title:"Economic Brief", updated:"Updated", all:"All", sources:"Read more:",
+        empty:"No stories yet. Press Refresh to fetch the first batch.", locale:"en-GB",
+        refresh:"↻ Refresh", needToken:"Paste your GitHub token once to enable the Refresh button.",
+        started:"Refreshing… this usually takes 2 to 4 minutes. You can leave this page open.",
+        done:"Updated.", badToken:"GitHub rejected the token. Please paste a new one.",
+        failed:"Refresh didn't start: ", slow:"Still not updated after 8 minutes. Check the Actions tab on GitHub." },
+  vi: { title:"Bản tin Kinh tế", updated:"Cập nhật", all:"Tất cả", sources:"Đọc thêm:",
+        empty:"Chưa có tin. Bấm Làm mới để lấy tin đầu tiên.", locale:"vi-VN",
+        refresh:"↻ Làm mới", needToken:"Dán GitHub token một lần để bật nút Làm mới.",
+        started:"Đang làm mới… thường mất 2 đến 4 phút. Bạn có thể để trang mở.",
+        done:"Đã cập nhật.", badToken:"GitHub từ chối token. Vui lòng dán token mới.",
+        failed:"Không thể bắt đầu làm mới: ", slow:"Sau 8 phút vẫn chưa cập nhật. Hãy kiểm tra mục Actions trên GitHub." },
+};
+const CAT_VI = { Macro:"Vĩ mô", Markets:"Thị trường", Trade:"Thương mại", Energy:"Năng lượng",
+  Banking:"Ngân hàng", Companies:"Doanh nghiệp", Tech:"Công nghệ", Vietnam:"Việt Nam" };
+const catName = c => lang === "vi" ? (CAT_VI[c] || c) : c;
+let lang = localStorage.getItem("lang") || "vi";
+let cat = "all";
+let data = null;
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("title").textContent = t.title;
+  document.title = t.title;
+  const rb = document.getElementById("refresh");
+  if (!rb.disabled) rb.textContent = t.refresh;
+  document.querySelectorAll(".lang button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const list = document.getElementById("list");
+  list.replaceChildren();
+  if (!data || !data.stories?.length) { list.append(el("div", {class:"empty"}, t.empty)); return; }
+
+  const when = new Date(data.updated);
+  document.getElementById("updated").textContent =
+    `${t.updated} ${when.toLocaleString(t.locale, {dateStyle:"medium", timeStyle:"short"})}`;
+
+  const cats = ["all", ...new Set(data.stories.map(s => s.category))];
+  const f = document.getElementById("filters");
+  f.replaceChildren(...cats.map(c => {
+    const b = el("button", {"aria-pressed": c === cat}, c === "all" ? t.all : catName(c));
+    b.onclick = () => { cat = c; render(); };
+    return b;
+  }));
+
+  for (const s of data.stories.filter(s => cat === "all" || s.category === cat)) {
+    const a = el("article");
+    const meta = el("div", {class:"meta"});
+    meta.append(el("span", {class:"rank"}, `#${s.rank}`), el("span", {class:"cat"}, catName(s.category)));
+    const src = el("div", {class:"sources"}, t.sources + " ");
+    for (const x of s.sources) {
+      const link = el("a", {href:x.link, target:"_blank", rel:"noopener"}, x.name);
+      src.append(link);
+    }
+    a.append(meta, el("h2", {}, s[`title_${lang}`]), el("p", {}, s[`summary_${lang}`]), src);
+    list.append(a);
+  }
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; localStorage.setItem("lang", lang); render();
+});
+
+const status = msg => { document.getElementById("status").textContent = msg || ""; };
+const loadStories = () => fetch(`data/stories.json?t=${Date.now()}`, {cache:"no-store"})
+  .then(r => r.ok ? r.json() : null).catch(() => null);
+
+async function refresh() {
+  const t = T[lang];
+  const token = localStorage.getItem("ghToken");
+  if (!token) { document.getElementById("tokenbox").classList.add("show"); status(t.needToken); return; }
+  const btn = document.getElementById("refresh");
+  btn.disabled = true;
+  const before = data?.updated;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CONFIG.repo}/actions/workflows/refresh.yml/dispatches`, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: CONFIG.branch }),
+    });
+    if (r.status === 401 || r.status === 403) {
+      localStorage.removeItem("ghToken");
+      document.getElementById("tokenbox").classList.add("show");
+      status(t.badToken); btn.disabled = false; return;
+    }
+    if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  } catch (e) { status(t.failed + e.message); btn.disabled = false; return; }
+  status(t.started);
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < 8 * 60 * 1000) {
+    await new Promise(res => setTimeout(res, 15000));
+    const d = await loadStories();
+    if (d && d.updated !== before) { data = d; render(); status(T[lang].done); btn.disabled = false; return; }
+  }
+  status(T[lang].slow); btn.disabled = false;
+}
+
+document.getElementById("refresh").onclick = refresh;
+document.getElementById("tokenbox").onsubmit = e => {
+  e.preventDefault();
+  const v = document.getElementById("token").value.trim();
+  if (!v) return;
+  localStorage.setItem("ghToken", v);
+  document.getElementById("token").value = "";
+  document.getElementById("tokenbox").classList.remove("show");
+  status(""); refresh();
+};
+
+loadStories().then(d => { data = d; render(); });
+</script>
+</body>
+</html>
