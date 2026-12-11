@@ -176,7 +176,7 @@ const T = {
         empty:"No stories yet. Press Refresh to fetch the first edition.", noMatch:"Nothing matches your search.",
         needToken:"Paste your GitHub token once to enable Refresh.", tokenPh:"GitHub token (saved only in this browser)",
         started:"Refreshing… this usually takes 1 to 3 minutes. Keep this page open.",
-        done:"Updated.", badToken:"GitHub rejected the token. Please paste a new one.",
+        done:"Updated.", badToken:"GitHub rejected the token. It needs Actions: Read and write on economic-brief.",
         failed:"Refresh didn't start: ", slow:"Still not updated after 8 minutes. Check the Actions tab on GitHub." },
   vi: { title:"Bản tin Kinh tế", tagline:"Kinh tế thế giới, xếp hạng theo số tòa soạn cùng đưa tin",
         locale:"vi-VN", updated:"Cập nhật", live:"Số mới", search:"Tìm tiêu đề, doanh nghiệp, nhân vật…",
@@ -188,7 +188,7 @@ const T = {
         empty:"Chưa có tin. Bấm Làm mới để lấy số đầu tiên.", noMatch:"Không có tin phù hợp.",
         needToken:"Dán GitHub token một lần để bật nút Làm mới.", tokenPh:"GitHub token (chỉ lưu trên trình duyệt này)",
         started:"Đang làm mới… thường mất 1 đến 3 phút. Hãy để trang mở.",
-        done:"Đã cập nhật.", badToken:"GitHub từ chối token. Vui lòng dán token mới.",
+        done:"Đã cập nhật.", badToken:"GitHub từ chối token. Token cần quyền Actions: Read and write cho economic-brief.",
         failed:"Không thể bắt đầu làm mới: ", slow:"Sau 8 phút vẫn chưa cập nhật. Hãy kiểm tra mục Actions trên GitHub." },
 };
 let lang = localStorage.getItem("lang") || "vi";
@@ -319,10 +319,11 @@ async function refresh() {
       headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" },
       body: JSON.stringify({ ref: CONFIG.branch }),
     });
-    if (r.status === 401 || r.status === 403) {
+    if (r.status === 401 || r.status === 403 || r.status === 404) {
+      const why = await r.json().then(j => j.message).catch(() => "");
       localStorage.removeItem("ghToken");
       $("tokenbox").classList.add("show");
-      status(t.badToken); btn.disabled = false; return;
+      status(`${t.badToken} (GitHub ${r.status}: ${why})`); btn.disabled = false; return;
     }
     if (!r.ok) throw new Error(`GitHub ${r.status}`);
   } catch (e) { status(t.failed + e.message); btn.disabled = false; return; }
